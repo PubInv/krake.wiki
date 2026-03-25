@@ -1,6 +1,7 @@
 ## [Krake Workflow Contribution Procedure](https://github.com/PubInv/krake/blob/main/WorkflowProcedure.md)
 ----
 
+[Recent doc version](https://github.com/PubInv/krake/blob/main/README.md)
 
 # Krake™ 
 Based upon the Public Invention, General Purpose Alarm Device (aka GPAD), the Krake is a wireless alarm device. It flashes lights, and on a speaker plays audio files such as speech, music and alarm sounds. The Krake adds to the GPAD functionality a rotary encoder.
