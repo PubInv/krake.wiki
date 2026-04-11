@@ -5,6 +5,8 @@
 
 # Krake™ 
 Based upon the Public Invention, General Purpose Alarm Device (aka GPAD), the Krake is a wireless alarm device. It flashes lights, and on a speaker plays audio files such as speech, music and alarm sounds. The Krake adds to the GPAD functionality a rotary encoder.
+[HardwareX Article](https://www.overleaf.com/project/6696aaaaa7299f34f83a5575)
+
 
 ## Krake™  rev2 
 ![Image](https://github.com/user-attachments/assets/bddd7e47-1920-4bdd-b98a-c8f1bfb84fcb)
