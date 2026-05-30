@@ -1,256 +1,483 @@
-## [Krake Workflow Contribution Procedure](https://github.com/PubInv/krake/blob/main/WorkflowProcedure.md)
-----
-
+ 
 [Recent doc version](https://github.com/PubInv/krake/blob/main/README.md)
 
-# Krake™ 
-Based upon the Public Invention, General Purpose Alarm Device (aka GPAD), the Krake is a wireless alarm device. It flashes lights, and on a speaker plays audio files such as speech, music and alarm sounds. The Krake adds to the GPAD functionality a rotary encoder.
+# Krake™
+
+Based upon the Public Invention General Purpose Alarm Device (GPAD), the Krake is a wireless annunciator and alarm device designed to alert humans to conditions requiring attention. The Krake combines visual, audible, serial, and network alarm communication into an open-source hardware and firmware platform.
+
+The Krake extends the original GPAD architecture with:
+
+* ESP32-based networking
+* MQTT communication
+* Rotary encoder navigation
+* 20x4 LCD interface
+* DFPlayer audio playback
+* OTA firmware updates
+* Configurable COM port
+* Alarm queue handling
+* GPAP alarm messaging
+
 [HardwareX Article](https://www.overleaf.com/project/6696aaaaa7299f34f83a5575)
 
+---
 
-## Krake™  rev2 
-![Image](https://github.com/user-attachments/assets/bddd7e47-1920-4bdd-b98a-c8f1bfb84fcb)
+# Open Source Hardware Certification
 
+Krake hardware has been certified by the Open Source Hardware Association (OSHWA).
 
-## Krake™  rev1
-Based upon the Public Invention, General Purpose Alarm Device (aka GPAD), the Krake is a wireless alarm device. It flashes lights, and on a speaker plays audio files such as speech, music and alarm sounds. The Krake adds to the GPAD functionality a rotary encoder.
-![image](https://github.com/user-attachments/assets/3399ab9b-fd3b-418d-bdb9-2b72e172fa07)
+Certification UID:
 
-Krake is an **annunciator** meant to alert a human to something needing attention.
+```text
+US002818
+```
 
-The Krake has been developed primarily by volunteer Nagham Kheir, with oversight from volunteer Inventional Coach Lee Erickson.
-[Mentorship and Teamwork: The Story of the Krake.](https://www.pubinv.org/2025/03/17/mentorship-and-teamwork-the-story-of-the-krake/)
+OSHWA certification listing:
+[OSHWA Certification Directory](https://certification.oshwa.org/list.html?utm_source=chatgpt.com)
 
+ <img width="549" height="442" alt="image" src="https://github.com/user-attachments/assets/b05176e9-930e-41b1-b16d-353f690c531b" /> 
+ 
+---
+
+# Krake™ rev2
+
+ <img  height="442" alt="image" src="https://github.com/user-attachments/assets/bddd7e47-1920-4bdd-b98a-c8f1bfb84fcb" /> 
+
+---
+
+# Krake™ rev1
+
+<img   height="242" alt="image" src="https://github.com/user-attachments/assets/3399ab9b-fd3b-418d-bdb9-2b72e172fa07" /> 
+ 
+---
+
+# Mentorship and Development
+
+The Krake has been developed primarily by volunteer engineer Nagham Kheir, with mentorship and oversight from volunteer Inventional Coach Lee Erickson.
+
+[Mentorship and Teamwork: The Story of the Krake](https://www.pubinv.org/2025/03/17/mentorship-and-teamwork-the-story-of-the-krake/)
+
+---
 
 # Use Cases
 
-Our intention is that the Krake will be used to inform human operators of alarm conditions they need to know about.
+The Krake is intended to inform human operators of alarm conditions requiring attention.
 
-One use case is of an elderly person living alone, whose loved ones which to monitor them.
-For example, a person might have a Krake mounted on the wall in their home, which alerts them to a drop in blood pressure or if they have fallen.
-We intend to be compatible with the HL7 medical standard in order to be as valuable as possible.
-A separate project, the ADaM project, implements Alarm Dialog Managment. It is the ADaM project that will decide when a sensed condition should raise an alarm.
+## Healthcare and Assisted Living
 
-Although some of this functionality could and should be done with smartphones, there are valuable reasons to have a dedicated hardware anunciator.
+One intended use case is monitoring elderly individuals or patients living independently. A Krake device mounted within a residence may announce:
 
-A second use case is to use the Krake as a dedicated alarm device for a sophisticate medical instruments, such as the PolyVent ventilator made by Public Invention.
-In this case, the Krake serves the essential need of alarming life-threatenign mechanical failures, such as a hose disconnet. It is still the case that some algorithm must decided what to raise as an alarm.
-We hope to systematize that decision in the open-source ADaM project.
+* Falls
+* Blood pressure abnormalities
+* Sensor-triggered emergencies
+* Medical equipment alarms
 
-## Krake Test and Assembly procedure Document
-Instructions to test the subassembly units when received from the manufacturer. And instructions to add additional components to the subassembly PCB_KRAKE_REV2.0 to build the final assembly of PWA into an enclosure. URL: [Krake Test and Assembly procedure Document](https://www.overleaf.com/project/691ca3def1fcd4e384b10919) 
+The Krake is intended to support interoperability with the HL7 medical standard and the open-source ADaM (Alarm Dialog Management) project.
 
+## Medical Devices
 
-## Inventory
-[Krake Factory Inventory](http://ec2-13-51-158-67.eu-north-1.compute.amazonaws.com/factory-form.html)
-DataBase for krake units and tests registeries. 
+The Krake may function as a dedicated annunciator for sophisticated medical equipment such as ventilators or patient monitoring systems.
 
-## GDT records 
-[Asset History Records Public Invention Krake Rev. 2](https://gosqas.org/record/8CMgkfrS4ufevweKy1QowF) GLobal Open Source Quality Assuring System.
+Examples include:
 
-# Wi-Fi enablement
-It will connect as a station to a Wi-Fi local area network.
-The Krake receives alarm messages from another device, the Controller.
-The Controller may be on the same local area network or the wider internet.
-## MQTT Protocol
-Our first wireless implementation is over the MQTT protocol. Each device subscribes to a topic compose of its MAC address contaminated with "-ALM" and publishes on the same MAC address contaminated with "-ACK". The broker us currently hard coded.
-[Our MQTT publishing test page is here](https://pubinv.github.io/krake/PMD_GPAD_API.html).
-## Other WiFi modes
-Future code development opportunities. The ESP32 controller and therefor with some programing the Krake supports Bluetooth, Bluetooth Low Energy and ?mesh? Networking modes of the ESP32. 
+* Ventilator hose disconnects
+* Power failures
+* Pressure abnormalities
+* Mechanical faults
+
+The Krake focuses on annunciation and communication, while upstream systems determine alarm conditions.
+
+## Industrial and General Annunciation
+
+Potential applications include:
+
+* Schools
+* Factories
+* Industrial process monitoring
+* Smart buildings
+* Emergency notification systems
+* Accessibility alerting systems
+
+---
+
+# Current Firmware Features
+
+The current Krake firmware includes:
+
+* Wi-Fi station + captive portal support
+* MQTT alarm communication
+* GPAP message parsing
+* Rotary encoder navigation
+* LCD menu system
+* Alarm acknowledgement workflow
+* Alarm queue handling
+* DFPlayer audio annunciation
+* Persistent COM configuration
+* Mute timeout handling
+* OTA firmware updates
+* LittleFS configuration storage
+* Alarm state persistence
+* RS-232 controller interface
+* Hardware flow control support
+* LED annunciation patterns
+* SPI alarm input support
+
+---
+
+# Smart LCD User Interface
+
+The Krake includes a 20x4 I²C LCD interface integrated with a rotary encoder and custom menu system.
+
+## LCD Features
+
+* Real-time alarm display
+* Alarm queue indication
+* Wi-Fi status indication
+* MQTT broker status indication
+* Volume and mute display
+* Alarm acknowledgement actions
+* Rotary encoder navigation
+* Settings configuration menu
+
+## Planned LCD Layout
+
+```text
+Q:+ NEXT        W B M ⚙
+CRIT Pump Failure
+ID:123 Temp High
+Ack  Dismiss  Shelve
+```
+
+## LCD Navigation
+
+### Rotary Encoder
+
+* Rotate:
+
+  * Navigate alarms or menu entries
+* Short Press:
+
+  * Select item
+* Long Press:
+
+  * Open Settings Menu
+
+### Alarm Actions
+
+When an alarm is active:
+
+* Rotate encoder to enter action selection
+* Available actions:
+
+  * Acknowledge
+  * Dismiss
+  * Shelve
+
+### Settings Menu
+
+The local settings menu includes:
+
+* Volume Level
+* Mute Duration
+* COM Setup
+* Device Reset
+* Exit Menu
+
+---
+
+# Wi-Fi Connectivity
+
+The Krake normally operates as a Wi-Fi station connected to a local network.
+
+For setup and provisioning, the Krake can create a temporary Wi-Fi access point using WiFiManager and LittleFS credential storage.
+
+## Features
+
+* Captive portal setup
+* Multiple stored Wi-Fi credentials
+* Automatic reconnection
+* OTA firmware updates
+* MQTT connectivity monitoring
+* LCD network status display
+
+Credentials are stored locally using LittleFS.
+
+---
+
+# MQTT Protocol
+
+The Krake communicates using MQTT for alarm distribution and acknowledgement.
+
+## Features
+
+* MQTT alarm subscriptions
+* GPAP response publishing
+* Alarm acknowledgements
+* Alarm dismissal and shelving
+* Device monitoring
+* Configurable topic subscriptions
+* MQTT status display on LCD
+
+Each Krake subscribes to alarm topics and publishes alarm responses on dedicated ACK topics.
+
+## Example GPAP Responses
+
+```text
+oa{1234}   -> Acknowledge
+od{1234}   -> Dismiss
+os{1234}   -> Shelve
+```
+
+## MQTT Testing Page
+
+[MQTT Publishing Test Page](https://pubinv.github.io/krake/PMD_GPAD_API.html)
+
+---
+
+# GPAP Alarm Message Support
+
+The Krake firmware supports GPAP alarm messaging and response handling.
+
+Incoming alarm messages may contain:
+
+* Alarm level
+* Alarm ID
+* Alarm type
+* Alarm message text
+
+Supported alarm actions:
+
+| Action      | MQTT Response |
+| ----------- | ------------- |
+| Acknowledge | `oa{alarmId}` |
+| Dismiss     | `od{alarmId}` |
+| Shelve      | `os{alarmId}` |
+
+---
 
 # COM Port
-The Krake interfaces to controllers on a DB9 Female wired as DCE at RS232 levels.
 
-# Configurable Power Options
-The can be powered by a 2.1mm center positive barrel power jack.
-The can be powred by a USB-C.
-By moving jumpers internal to the Krake, a device can be set up to receive power on the RJ12 SPI interface.
+The Krake interfaces to external controllers through a DB9 Female RS-232 DCE connection.
+
+## COM Features
+
+* Configurable baud rate
+* RTS/CTS hardware flow control
+* Persistent configuration storage
+* LCD-based configuration menu
+
+## Supported Baud Rates
+
+* 1200
+* 2400
+* 4800
+* 9600
+* 19200
+* 38400
+* 57600
+* 115200
+
+## Current Serial Configuration
+
+* 8-N-1
+* Optional RTS/CTS flow control
+
+---
 
 # Arbitrary Sonic Alarms
-These sounds are stored on an SD card and can be voice and can be multilingual.
-The SD card is removable so that the Krake alarms can be customized (localized) for language.
 
-# The Alarm API, GPAD_API
-The API to the Krake is an extention of the API for the General Purpous Alarm device on which the Krake development was based.
-Some details of the API are found at that repository:
-https://github.com/PubInv/general-purpose-alarm-device/tree/main/Firmware/GPAD_API
-Estentions are under development (May 2025) to reflect the additional features and details of the Krake.
+The Krake uses a DFPlayer Mini MP3 module connected through UART2 on the ESP32.
+
+## Audio Features
+
+* WAV and MP3 playback
+* Alarm-level-specific audio
+* Adjustable volume
+* SD-card-based multilingual audio
+* Busy-line monitoring
+* Runtime diagnostics
+
+The SD card is removable so that alarm audio may be customized or localized for language and application.
+
+---
 
 # Mute Button
-Pressing the local mute button will toggle silencing of the audio alarms.
+
+Pressing the local mute button toggles silencing of audio alarms.
+
+The firmware supports:
+
+* Configurable mute timeout
+* Automatic unmute
+* Manual mute override
+* LCD mute indication
+
+---
 
 # Rotary Encoder Knob
-The knob will allow users to navigate device settings for both frequent use and one time setup.
 
-# About the Name
+The rotary encoder allows users to:
 
-A Crake is a bird with a distinctive, slighly alarming cry. We changed the spelling as a joke.
-"Flaycrake" is an old term for a scarecroew.
+* Navigate menus
+* Configure settings
+* Control volume
+* Respond to alarms
+* Navigate queued alarms
 
+---
 
-# Project Development Outline:
+# Configurable Power Options
 
-1. Prototype on a solderless board:
-   - Connect the components on a solderless breadboard: ESP32, DFplayer, Speaker, 5 lamps, voltage divider circuit acting as an input for pin 34 of the ESP32.
+The Krake may be powered using:
 
-2. Develop firmware for the following features, as of 20240427 we have deleveloped:
-   - Connect to WiFi
-   - Fetch the input value through WiFi
-   - Send an emergency level to the device through WiFi
-   - Illuminate a lamp corresponding to the received emergency level with a certain blinking rate
-   - Play prerecorded audio output corresponding to the emergency level.
+* 2.1 mm center-positive barrel connector
+* USB-C
+* RJ12 SPI interface power jumpers
 
-3. Future features both firmware and hardware:
-   - Store the received input in a database (save it to SD card or to a cloud based server)
-   - Add an LCD to display the input value and the emergency level
-   - Include a mute button to silence the audio of the Krake device.
+---
 
-4. Create a soldered prototype of the device.
+# Firmware Architecture
 
-5. Design a PCB, compliant with JLCPCB.
+| Module               | Purpose                            |
+| -------------------- | ---------------------------------- |
+| `alarm_api.*`        | Abstract alarm state machine       |
+| `GPAD_HAL.*`         | Hardware abstraction layer         |
+| `GPAD_menu.*`        | Rotary encoder and LCD menu system |
+| `mqtt_handler.*`     | MQTT publishing and GPAP responses |
+| `gpad_serial.*`      | Serial protocol parser             |
+| `DFPlayer.*`         | Audio playback subsystem           |
+| `WiFiManagerOTA.*`   | Wi-Fi management and OTA           |
+| `InterruptRotator.*` | Rotary encoder interrupt handling  |
 
-6. Design a 3D enclosure.
+---
 
-7. Generate gerber files and order the PCB.
+# Krake Test and Assembly Procedure
 
-8. Assemble all the parts together: enclosure, PCB, and upload the program.
+Instructions for testing and assembly of Krake hardware:
 
-9. Begin testing the device.
+[Krake Test and Assembly Procedure Document](https://www.overleaf.com/project/691ca3def1fcd4e384b10919)
 
+---
 
-# MockingKrake (Krake's Prototype)
-During development a bread board, prototype akd the MockingKrake was developed to test features and feature ineroperaibility.
-## Components:
-- ESP32 DevKit V1.  For schematics of DevKit V1 and other information See: https://embedded-systems-design.github.io/overview-of-the-esp32-devkit-doit-v1/
-- DFplayer module.  The DFPlayer Mini MP3 Player For Arduino is a small and low cost MP3 module.  For example wiring diagrams of of DFPlayer module for stand alone and to Arduino UNO and other information See:  https://wiki.dfrobot.com/DFPlayer_Mini_SKU_DFR0299
-- SD card 16 GB
-- speaker 8 ohm
-- 5 lamps (emergency level ind)
-- 8 resistors
-- breadboard (solderless )
-- connecting wires
-- USB cable.  Type A (for connection to PC) to type B micro (to connection on ESP32 Devkit V1)
+# Inventory
 
-:fast_forward:  `Newly added:
-  -  3 lamps:
-     -  mute ind
-     -  PWR ind
-     -  ON - OFF ind
-   - rotary encoder
+[Krake Factory Inventory](http://ec2-13-51-158-67.eu-north-1.compute.amazonaws.com/factory-form.html)
 
-## connections ft. ESP32
+Database for Krake units and test registries.
 
-lamps
-+ve --- lamp 1 -- resistor 330 ohm -- pin #2
-+ve --- lamp 2 -- resistor 330 ohm -- pin #4
-+ve --- lamp 3 -- resistor 330 ohm -- pin #5
-+ve --- lamp 4 -- resistor 330 ohm -- pin #18
-+ve --- lamp 5 -- resistor 330 ohm -- pin #19
+---
 
-input value
-ciruit devider or any sensor
-circuit devider connections:
--ve -- resistor --- resistor -- +ve
-               |
-           pin #34
+# GDT Records
 
-Vin of the ESP32 connected to 3.3 V
-GND of ESP32 connected to -ve
+[Asset History Records Public Invention Krake Rev. 2](https://gosqas.org/record/8CMgkfrS4ufevweKy1QowF)
 
-DFplayer
+Global Open Source Quality Assuring System.
 
-RX -- resistor 10 k -- pin #16 (TX2 of the ESP32)
-TX -- pin #17 (RX2 of the ESP32)
-VCC -- +ve
-GND -- -ve
+---
 
+# Future Features
 
-DFplayer ft. speaker
-SPK1 -- +ve of the speaker
-SPK2 -- -ve of the speaker
+* Advanced alarm queue management
+* Enhanced LCD UI animations and icons
+* Bluetooth and BLE alarm forwarding
+* Mesh networking support
+* Remote firmware fleet management
+* Local event history logging
+* Expanded GPAP/HL7 interoperability
+* Power optimization modes
+* Alarm escalation workflows
 
-<img width="584" alt="Screenshot 2024-05-04 142512" src=https://github.com/PubInv/krake/assets/133608369/39036a1a-d32f-441c-ad68-157c7b0dcb62>
+---
 
+# MockingKrake (Prototype Platform)
 
-  <!-- > KRAKE 20240511
+During development, a breadboard prototype called the MockingKrake was used to validate:
 
-<img width="626" alt="Screenshot 2024-06-02 093318" src="https://github.com/PubInv/krake/assets/133608369/825dbfa6-d195-47b9-9c5f-870838daa358">
+* Alarm functionality
+* DFPlayer interoperability
+* Wi-Fi communication
+* LCD functionality
+* Rotary encoder navigation
+* MQTT messaging
 
->3D Frontview of the KRAKE PCBA
+## Components
 
-<img width="628" alt="image" src="https://github.com/PubInv/krake/assets/133608369/96d52ea8-1e95-4f58-8d42-c5fcf8986b38">
+* ESP32 DevKit V1
+* DFPlayer Mini
+* SD card
+* Speaker
+* Alarm LEDs
+* Rotary encoder
+* LCD display
+* Breadboard prototype system
 
->3D backview of the KRAKE PCBA
+---
 
-### Kicanvas live view of current schematic:
+# Typical Current Consumption
 
-[Schematic Link](https://kicanvas.org/?github=%22C%3A%5CUsers%5CLaptop+Pro%5COneDrive%5CDesktop%5CPPF%5CPbF%5C4pi%5Ckrake%5CKrake_V1%5CKrake_V1.kicad_sch%22)
+| TEST NUMBER | Current     | LCD Condition | DFPlayer Condition |
+| ----------- | ----------- | ------------- | ------------------ |
+| 1           | 0.12–0.16 A | LCD ON        | DFPlayer OFF       |
+| 2           | 0.08–0.11 A | LCD OFF       | DFPlayer OFF       |
+| 3           | 0.23 A max  | LCD OFF       | DFPlayer ON        |
+| 4           | 0.24 A max  | LCD ON        | DFPlayer ON        |
 
-### Kicanvas live view of current PCBA:
+---
 
-[PCBA LINK](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2FPubInv%2Fkrake%2Fblob%2Fmain%2FKrake_V1%2FKrake_V1.kicad_pro) " -->
-## Typical Current Consumption of MockingKrake - DUT: Homework2 USA1 
-* LCD is wired to 3.3 V
-* DF Player is wired to 3.3 V and connected to 8 Ohm speaker
+# ESP32-WROOM-32D
 
-| TEST NUMBER | Amp | LCD TEST CONDITION | DFP TEST CONDITION | 
-|---|---------------------------------------|----------------------------------------|---|
-| 1 |  0.12 to 0.16 | LCD backlight ON, Alarm a1 | DF Player OFF | 
-| 2 |  0.08 to 0.11 | LCD backlight OFF, Alarm a0 | DF Player OFF | 
-| 3 |  0.23 max | LCD backlight OFF, Alarm a0 | DF Player ON | 
-| 4 |  0.24 max | LCD backlight ON, Alarm A5 | DF Player ON | 
-
-
-# Buidling PCBa of Krake 
-
-## ESP32-WROOM-32D
-
-[esp32-WROOM-32D Datasheet](https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Espressif-Systems-ESP32-WROOM-32D-N4_C473012.pdf)
+[ESP32-WROOM-32D Datasheet](https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Espressif-Systems-ESP32-WROOM-32D-N4_C473012.pdf)
 
 ![esp32-pinout-chip-ESP-WROOM-32](https://github.com/user-attachments/assets/c536d734-6dd7-4b16-834e-3e3d778a77b9)
 
-
-### ESP32-WROOM-32D module pin functions:
-
-- GPIO 0: Controls the boot mode, so avoid using it if you’re connecting LEDs that may be powered at boot.
-- GPIO 1 (TX) and GPIO 3 (RX): Used for UART0 communication, so connecting LEDs here might interfere with serial debugging.
-- GPIO 6 to GPIO 11: Used for flash memory on ESP32 modules with external flash, so they should not be used for other purposes.
-- GPIO 15: May have restrictions based on the board design; avoid using it for LEDs if it conflicts with boot or other functions.
-- GPIO 34 to GPIO 39: These are input-only pins, so they cannot drive LEDs directly.
-
-- GPIO 2: Commonly used for the onboard LED on some ESP32 development boards.
-- GPIO 4, GPIO 5: Frequently available and safe for IO.
-- GPIO 12, GPIO 13, GPIO 14: Commonly used for IO and don’t interfere with boot functions.
-- GPIO 16, GPIO 17: Good for general-purpose outputss.
-- GPIO 18, GPIO 19, GPIO 21: These are usually free for use and work well with IO.
-
+---
 
 # Enhancements
 
-1. The Krake is an HTTP Server and receives alarm level requests by an HTTP Client Put or Get message.
-2. The Krake is an HTTP Server and returns to a client browser a web page with the system alarm state.
-3. The Krake has 5 bright white LEDs which indicate alarm states. State can be indicated by steady or blinking LEDs.
-4. Plays five different audio levels corresponding to triggered emergency levels" To "The Krake can play WAV files which are stored at program time (manufacturing time) The size , ie duration, and number of messages is only limited by the size of an SDI card.
-5. The Krake Liquid Crystal can display four rows of up to 20 character to further explain an alarm state.
-6. Includes a mute button.
-7. The Krake in nromal use connects as a Station to a WiFi Access Point. For set up, a user interface is provided to set (Manage) WiFi credentials by the user of a smart device and the Krake provides a WiFi Access Point WiFi.
+1. HTTP server support
+2. Web monitoring interface
+3. Five-level LED annunciation
+4. WAV/MP3 alarm playback
+5. 20x4 LCD alarm display
+6. Configurable mute handling
+7. Wi-Fi captive portal setup
+8. MQTT alarm workflow support
+9. Rotary encoder menu navigation
 
+---
+
+# Workflow Contribution Procedure
+
+[Krake Workflow Contribution Procedure](https://github.com/PubInv/krake/blob/main/WorkflowProcedure.md)
+
+---
 
 # References
-Hollifield, Bill R., and Eddie Habibi. Alarm management: A comprehensive guide. Isa, 2010.
 
-## Firmware Development Resournces
-We found the following articles very helpfull for our development
+Hollifield, Bill R., and Eddie Habibi. *Alarm Management: A Comprehensive Guide.* ISA, 2010.
 
-Multi-tasking the Arduino, three parts the first of which is at: https://learn.adafruit.com/multi-tasking-the-arduino-part-1: 
+---
+
+# Firmware Development Resources
+
+## Multi-tasking the Arduino
+
+[https://learn.adafruit.com/multi-tasking-the-arduino-part-1](https://learn.adafruit.com/multi-tasking-the-arduino-part-1)
 
 ## Random Nerd Tutorials
-1. ESP32: Create a Wi-Fi Manager (AsyncWebServer library) https://randomnerdtutorials.com/esp32-wi-fi-manager-asyncwebserver/
-2. ESP32 OTA (Over-the-Air) Updates – ElegantOTA Library with Arduino IDE:  https://randomnerdtutorials.com/esp32-ota-elegantota-arduino/#comment-1018613
-3. Arduino IDE 2: Install ESP32 LittleFS Uploader (Upload Files to the Filesystem) 
+
+1. ESP32 Wi-Fi Manager
+   [https://randomnerdtutorials.com/esp32-wi-fi-manager-asyncwebserver/](https://randomnerdtutorials.com/esp32-wi-fi-manager-asyncwebserver/)
+
+2. ESP32 OTA Updates
+   [https://randomnerdtutorials.com/esp32-ota-elegantota-arduino/](https://randomnerdtutorials.com/esp32-ota-elegantota-arduino/)
+
+3. ESP32 LittleFS Uploader
+   [https://randomnerdtutorials.com/esp32-littlefs-arduino-ide/](https://randomnerdtutorials.com/esp32-littlefs-arduino-ide/)
+
+---
 
 # License
 
-* [Firmware: Affero GPL 3.0](https://www.gnu.org/licenses/agpl-3.0.en.html#license-text)
-* [CERN Open Hardware Licence Version 2 - Strongly Reciprocal](https://ohwr.org/cern_ohl_s_v2.txt)
-* Krake™ is a trade mark for this device designed by Public Invention.
+* Firmware: GNU Affero GPL 3.0
+* Hardware: CERN Open Hardware Licence Version 2 - Strongly Reciprocal
+* Krake™ is a trademark of Public Invention.
